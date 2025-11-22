@@ -1,0 +1,139 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-image: linear-gradient(to right, rgb(92, 145, 229), rgb(152,63,198));
+     font-family: "Elms Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+section{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.arrowIcons{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-Top: 20px;
+    gap: 20px;
+    
+}
+.maincontainer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+#color1{
+    width: 175px;
+    height: 50px;
+    border: none;
+    border-radius: 20px;
+    background-color: #5C91E5;
+    font-family: "Elms Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: 1.1rem;  
+}
+#color2{
+    width: 175px;
+    height: 50px;
+    border: none;
+    border-radius: 20px;
+    background-color: #983FC6;
+    font-family: "Elms Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: 1.1rem;
+}
+#color1:hover{
+    box-shadow: 1px 1px 10px black;
+    cursor: pointer;
+}
+#color2:hover{
+    box-shadow: 1px 1px 10px black;
+    cursor: pointer;
+}
+.copyCodeh2{
+    text-align: center;
+    font-size: 1.1rem;
+    margin-top: 35px;
+    margin-bottom: 0;
+    margin-left: 175px;
+}
+.copyHeader{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.copyCode {
+    position: relative;
+    font-size: 1.2rem;
+    width: 100%;
+    margin: 0 auto;
+    display: block;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+    border-left: 3px solid #fff;
+    border-radius: 3px;
+    background-color: rgba(189, 189, 189, 0.2);
+    padding: 15px;
+}
+.copyCode:hover{
+    cursor: pointer;
+}
+.copyMsg {
+    position: relative;
+    top: 15px;
+    left: 20px;
+    background: #00000080;
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+.iconCursor {
+    --base-transform: none;
+    transition: transform 0.3s ease;
+    transform: var(--base-transform);
+}
+
+.iconCursor:hover {
+    cursor: pointer;
+    transform: var(--base-transform) scale(1.2);
+}
+.iconCursor1:hover{
+    cursor: pointer;
+    transform: scale(1.2);
+    transition: transform 0.3s ease;
+}
+
+/* rotation classes using the variable */
+.rotate-45 {
+    --base-transform: rotate(45deg);
+}
+
+.rotate-135 {
+    --base-transform: rotate(135deg);
+}
+
+.rotate-45neg {
+    --base-transform: rotate(-45deg);
+}
+
+.rotate-135neg {
+    --base-transform: rotate(-135deg);
+}
