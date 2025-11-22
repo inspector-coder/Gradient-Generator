@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Color Gradient Generator</title>
+        <link rel="stylesheet" href="gradientstyle.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Elms+Sans:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    </head>
+    <body>
+        <section>
+        
+        <div class="maincontainer">
+        <button id="color1">#5C91E5</button>
+        <button id="color2">#983FC6</button>
+        </div>
+        <div class="arrowIcons">
+            <i id ="arrowRigtUp" class="fa-solid fa-circle-up fa-2x rotate-45 iconCursor"></i>
+            <i id ="arrowRight" class="fa-solid fa-circle-right fa-2x iconCursor1"></i>
+            <i id ="arrowRightDown" class="fa-solid fa-circle-up fa-2x rotate-135 iconCursor"></i>
+            <i id ="arrowDown"class="fa-solid fa-circle-down fa-2x iconCursor1"></i>
+            <i id ="arrowLeftDown" class="fa-solid fa-circle-up fa-2x rotate-135neg iconCursor"></i>
+            <i id ="arrowLeft" class="fa-solid fa-circle-left fa-2x iconCursor1"></i>
+            <i id ="arrowLeftUp" class="fa-solid fa-circle-up fa-2x rotate-45neg iconCursor"></i>
+            <i id ="arrowUp" class="fa-solid fa-circle-up fa-2x iconCursor1"></i>
+        </div>
+        <div class="copyHeader">
+        <h2 class="copyCodeh2">CLICK BELOW TO COPY CODE</h2>
+        <span class="copyMsg">Copied to clipboard!</span>
+        </div>
+        <div class="copyCode">   
+           <p>background-image: linear-gradient(to right, #5C91E5, #983FC6)</p>
+        </div>
+        </section>
+        <script>
+            let myHexaValues = "0123456789ABCDEF";
+            let btn1 = document.getElementById("color1");
+            let btn2 = document.getElementById("color2");
+            let copyDiv = document.querySelector(".copyCode");
+
+            let arrowUpButton = document.getElementById("arrowUp");
+            let arrowDownButton = document.getElementById("arrowDown");
+            let arrowLeftButton = document.getElementById("arrowLeft");
+            let arrowRightButton = document.getElementById("arrowRight");
+
+            let arrowRightUpButton = document.getElementById("arrowRigtUp");
+            let arrowRightDownButton = document.getElementById("arrowRightDown");
+            let arrowLeftUpButton = document.getElementById("arrowLeftUp");
+            let arrowLeftDownButton = document.getElementById("arrowLeftDown");
+
+            // Initial colors + direction
+            let rgb1 = "#5C91E5";
+            let rgb2 = "#983FC6";
+            let arrowDirection = "to Right";
+            
+            // Generate random hex color    
+            const hexValues = () => {
+                let colorCode = "#";
+                for(let i=0; i<6; i++){
+                colorCode = colorCode + myHexaValues[Math.floor(Math.random() * 16)];
+            }
+            return colorCode;
+        };
+            
+            // Background Image change and Code change Function
+
+            const bgGradientText = () => {
+            document.body.style.backgroundImage = 
+                `linear-gradient(${arrowDirection}, ${rgb1}, ${rgb2})`; 
+            copyDiv.innerHTML = 
+                `background-image: linear-gradient(${arrowDirection}, ${rgb1}, ${rgb2})`;  
+            };
+
+            // Button: generate color1
+            const handleButton1 = () => {
+            rgb1 = hexValues(); 
+            btn1.textContent = rgb1;
+            btn1.style.backgroundColor = rgb1;
+            bgGradientText();  
+            };
+
+            const handleButton2 = () => {
+            rgb2 = hexValues();
+            btn2.textContent = rgb2;
+            btn2.style.backgroundColor = rgb2;
+            bgGradientText(); 
+            };
+
+            const handleUpButton = () => {
+                arrowDirection = "to Top";
+                bgGradientText(); 
+            };
+
+            const handleDownButton = () => {
+                arrowDirection = "to Bottom";
+                bgGradientText(); 
+            };
+
+            const handleLeftButton = () => {
+                arrowDirection = "to Left";
+                bgGradientText(); 
+            };
+
+            const handleRightButton = () => {
+                arrowDirection = "to Right";
+                bgGradientText();
+            };
+
+            const handleRightUpButton = () => {
+                arrowDirection = "to Top Right";
+                 bgGradientText(); 
+            };
+
+            const handleRightDownButton = () => {
+                arrowDirection = "to Bottom Right";
+                 bgGradientText(); 
+            };
+
+            const handleLeftUpButton = () => {
+                arrowDirection = "to Top Left";
+                 bgGradientText(); 
+            };
+
+            const handleLeftDownButton = () => {
+                arrowDirection = "to Bottom Left";
+                 bgGradientText(); 
+            };
+
+            const copyClipBoard = () => {
+                navigator.clipboard.writeText(copyDiv.innerText);
+                let msg = document.querySelector(".copyMsg");
+
+                msg.style.opacity = "1";        // show message
+
+                setTimeout(() => {
+                msg.style.opacity = "0";    // hide after 1 sec
+                }, 1200);
+            };
+
+            //Events Listeners
+            btn1.addEventListener('click', handleButton1);
+            btn2.addEventListener('click', handleButton2);
+
+            arrowUpButton.addEventListener('click', handleUpButton);
+            arrowDownButton.addEventListener('click', handleDownButton);
+            arrowLeftButton.addEventListener('click', handleLeftButton);
+            arrowRightButton.addEventListener('click', handleRightButton);
+
+            arrowRightUpButton.addEventListener('click', handleRightUpButton);
+            arrowRightDownButton.addEventListener('click', handleRightDownButton);
+            arrowLeftUpButton.addEventListener('click', handleLeftUpButton);
+            arrowLeftDownButton.addEventListener('click', handleLeftDownButton);
+
+            copyDiv.addEventListener('click', copyClipBoard);
+            
+        </script>
+    </body>
+</html>
